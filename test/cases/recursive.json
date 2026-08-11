@@ -1,0 +1,11 @@
+[
+  {
+    "name": "ancestor's own record enters scope when ancestry grows",
+    "base": "cluster",
+    "cluster": "cluster_ancestor_added",
+    "shard": "shard",
+    "query": "ancestors_of_dad",
+    "expected": "shard_after_ancestor",
+    "flags": []
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "first pull seeds the shard",
+    "base": null,
+    "cluster": "cluster",
+    "shard": "shard_empty",
+    "query": "ancestors_of_dad",
+    "expected": "shard",
+    "flags": []
+  },
+  {
+    "name": "no-op pull changes nothing",
+    "base": "cluster",
+    "cluster": "cluster",
+    "shard": "shard",
+    "query": "ancestors_of_dad",
+    "expected": "shard",
+    "flags": []
+  },
+  {
+    "name": "their addition arrives",
+    "base": "cluster",
+    "cluster": "cluster_added",
+    "shard": "shard",
+    "query": "ancestors_of_dad",
+    "expected": "shard_after_add",
+    "flags": []
+  },
+  {
+    "name": "my edit survives pull",
+    "base": "cluster",
+    "cluster": "cluster",
+    "shard": "shard_edited",
+    "query": "ancestors_of_dad",
+    "expected": "shard_edited",
+    "flags": []
+  },
+  {
+    "name": "their deletion removes untouched",
+    "base": "cluster",
+    "cluster": "cluster_deleted",
+    "shard": "shard",
+    "query": "ancestors_of_dad",
+    "expected": "shard_no_grandpa_birthdate",
+    "flags": []
+  },
+  {
+    "name": "my deletion is not undone",
+    "base": "cluster",
+    "cluster": "cluster",
+    "shard": "shard_no_grandpa_birthdate",
+    "query": "ancestors_of_dad",
+    "expected": "shard_no_grandpa_birthdate",
+    "flags": []
+  },
+  {
+    "name": "concurrent replacement keeps both and flags",
+    "base": "cluster",
+    "cluster": "cluster_edited",
+    "shard": "shard_edited",
+    "query": "ancestors_of_dad",
+    "expected": "shard_after_conflict",
+    "flags": [ { "tablet": "person-birthdate", "key": "grandma" } ]
+  },
+  {
+    "name": "shard-private out-of-scope record survives",
+    "base": "cluster",
+    "cluster": "cluster",
+    "shard": "shard_with_mom",
+    "query": "ancestors_of_dad",
+    "expected": "shard_with_mom",
+    "flags": []
+  }
+]

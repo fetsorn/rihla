@@ -1,0 +1,5 @@
+[
+  { "_": "person", "person": "^dad$" },
+  { "_": "person", "person": "^grandpa$" },
+  { "_": "person", "person": "^grandma$" }
+]
